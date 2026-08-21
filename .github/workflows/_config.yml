@@ -1,3 +1,12 @@
+title: Cendikia
+description: Belajar Terstruktur dengan Kerangka Cambridge
+url: https://geagastya.github.io # Ganti dengan URL GitHub Anda
+baseurl: /geagastya-cendikia              # Kosongkan ("") jika ini repositori username.github.io
+
+# Tema yang dipilih sebelumnya
+theme: jekyll-theme-minimal
+
+
 # Sample workflow for building and deploying a Jekyll site to GitHub Pages
 name: Deploy Jekyll with GitHub Pages dependencies preinstalled
 
