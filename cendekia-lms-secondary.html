@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cendekia — Ruang Belajar Secondary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2E4A; --navy-deep:#0F1D30;
+    --parchment:#F6F1E6; --parchment-dim:#EDE6D6;
+    --brass:#B8862E; --brass-bright:#D6A64B;
+    --sage:#3F6B5D; --ink:#23272B; --ink-soft:rgba(35,39,43,0.66);
+    --line:rgba(27,46,74,0.15); --radius:2px;
+    --ok:#3F6B5D; --warn:#B8862E; --low:#9A4A3E;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--parchment-dim);color:var(--ink);font-family:'Inter',sans-serif;font-size:15px;line-height:1.55;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;margin:0;color:var(--navy-deep);}
+  .mono{font-family:'IBM Plex Mono',monospace;letter-spacing:0.05em;text-transform:uppercase;}
+  a,button{font-family:inherit;}
+  .app{display:grid;grid-template-columns:248px 1fr;min-height:100vh;}
+  @media (max-width:840px){.app{grid-template-columns:1fr;}}
+
+  /* -------- SIDEBAR -------- */
+  .sidebar{background:var(--navy-deep);color:var(--parchment);padding:28px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;}
+  @media (max-width:840px){.sidebar{position:static;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;gap:14px;padding:18px 20px;}}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:36px;}
+  @media (max-width:840px){.brand{margin-bottom:0;}}
+  .brand-mark{width:30px;height:30px;border:1.5px solid var(--brass-bright);display:flex;align-items:center;justify-content:center;transform:rotate(45deg);}
+  .brand-mark span{transform:rotate(-45deg);font-family:'Fraunces',serif;font-weight:700;font-size:14px;color:var(--brass-bright);}
+  .brand-name{font-family:'Fraunces',serif;font-weight:600;font-size:18px;}
+  .brand-tier{font-size:10.5px;color:rgba(246,241,230,0.45);margin-top:2px;}
+  .nav-group{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;}
+  @media (max-width:840px){.nav-group{flex-direction:row;flex-wrap:wrap;}}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius);color:rgba(246,241,230,0.72);font-size:14px;font-weight:500;cursor:pointer;border:none;background:none;text-align:left;width:100%;transition:background .15s,color .15s;}
+  .nav-item .dot{width:5px;height:5px;background:currentColor;opacity:0.5;flex-shrink:0;}
+  .nav-item:hover{background:rgba(246,241,230,0.06);color:var(--parchment);}
+  .nav-item.active{background:rgba(214,166,75,0.14);color:var(--brass-bright);}
+  .nav-item.active .dot{background:var(--brass-bright);opacity:1;}
+  .sidebar-foot{margin-top:auto;padding-top:20px;border-top:1px solid rgba(246,241,230,0.12);font-size:12px;color:rgba(246,241,230,0.45);}
+  @media (max-width:840px){.sidebar-foot{display:none;}}
+
+  /* -------- MAIN -------- */
+  main{padding:36px 44px 60px;}
+  @media (max-width:640px){main{padding:24px 20px 48px;}}
+  .view{display:none;}
+  .view.active{display:block;animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .topline{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px;flex-wrap:wrap;gap:16px;}
+  .topline .code-tag{font-size:12px;color:var(--sage);margin-bottom:8px;display:block;}
+  .topline h1{font-size:30px;}
+  .avatar-pill{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);padding:8px 16px 8px 8px;border-radius:40px;}
+  .avatar-pill .av{width:34px;height:34px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;color:var(--parchment);}
+  .avatar-pill .meta{font-size:12.5px;line-height:1.3;}
+  .avatar-pill .meta b{display:block;font-size:13.5px;}
+
+  .continue-card{background:var(--navy-deep);color:var(--parchment);border-radius:var(--radius);padding:32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:40px;}
+  @media (max-width:640px){.continue-card{grid-template-columns:1fr;}}
+  .continue-card .code{color:var(--brass-bright);font-size:12px;}
+  .continue-card h2{color:var(--parchment);font-size:22px;margin-top:8px;}
+  .continue-card p{color:rgba(246,241,230,0.68);font-size:13.5px;margin-top:8px;max-width:52ch;}
+  .btn-brass{background:var(--brass);color:var(--navy-deep);font-weight:600;font-size:13.5px;padding:13px 24px;border:none;border-radius:var(--radius);cursor:pointer;transition:transform .2s;}
+  .btn-brass:hover{transform:translateY(-2px);}
+
+  .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start;}
+  @media (max-width:900px){.grid-2{grid-template-columns:1fr;}}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;}
+  .panel-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;}
+  .panel-head h3{font-size:16px;}
+  .panel-head .num{font-size:12px;color:var(--brass);}
+
+  .subj-row{display:grid;grid-template-columns:96px 1fr 60px;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line);}
+  .subj-row:first-of-type{border-top:none;}
+  .subj-row .code{font-size:11.5px;color:var(--sage);}
+  .subj-row .name{font-size:14px;font-weight:500;}
+  .bar-track{height:6px;background:var(--parchment-dim);border-radius:3px;margin-top:6px;overflow:hidden;}
+  .bar-fill{height:100%;background:var(--sage);border-radius:3px;}
+  .subj-row .pct{font-size:12px;text-align:right;color:var(--ink-soft);}
+
+  .attr-list{display:flex;flex-direction:column;gap:14px;}
+  .attr-item{display:flex;align-items:center;gap:12px;}
+  .attr-badge{width:38px;height:34px;flex-shrink:0;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--brass-bright);}
+  .attr-item span{font-size:13.5px;}
+  .attr-item .level{margin-left:auto;font-size:11px;color:var(--ink-soft);}
+
+  .stage-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+  .stage-tab{padding:9px 16px;border:1px solid var(--line);border-radius:20px;font-size:13px;font-weight:500;background:#fff;cursor:pointer;color:var(--ink-soft);}
+  .stage-tab.active{background:var(--navy);color:var(--parchment);border-color:var(--navy);}
+  .unit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  @media (max-width:760px){.unit-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.unit-grid{grid-template-columns:1fr;}}
+  .unit-card{background:#fff;padding:22px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:background .2s;}
+  .unit-card:hover{background:var(--parchment);}
+  .unit-card .code{font-size:11px;color:var(--brass);}
+  .unit-card h4{font-family:'Fraunces',serif;font-size:16px;color:var(--navy-deep);}
+  .unit-card .st{font-size:11.5px;font-weight:600;width:fit-content;padding:3px 9px;border-radius:20px;}
+  .st.done{background:rgba(63,107,93,0.12);color:var(--sage);}
+  .st.progress{background:rgba(184,134,46,0.14);color:var(--brass);}
+  .st.locked{background:rgba(35,39,43,0.06);color:var(--ink-soft);}
+
+  .activity-wrap{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start;}
+  @media (max-width:900px){.activity-wrap{grid-template-columns:1fr;}}
+  .puzzle-prompt{background:#fff;border:1px solid var(--line);padding:26px;margin-bottom:20px;}
+  .puzzle-prompt .code{font-size:12px;color:var(--sage);}
+  .puzzle-prompt h3{font-size:19px;margin-top:8px;}
+  .puzzle-prompt p{font-size:14px;color:var(--ink-soft);margin-top:8px;}
+  .puzzle-blocks{display:flex;flex-direction:column;gap:10px;}
+  .block{background:#fff;border:1.5px solid var(--line);padding:14px 18px;border-radius:var(--radius);display:flex;align-items:center;gap:14px;cursor:grab;user-select:none;font-size:13.5px;font-family:'IBM Plex Mono',monospace;transition:border-color .2s, transform .15s;}
+  .block .grip{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);}
+  .block.dragging{opacity:0.4;}
+  .block.correct{border-color:var(--sage);background:rgba(63,107,93,0.06);}
+  .block.wrong{border-color:var(--low);background:rgba(154,74,62,0.06);}
+  .puzzle-actions{display:flex;gap:12px;margin-top:20px;}
+  .btn-navy{background:var(--navy);color:var(--parchment);font-weight:600;font-size:13.5px;padding:12px 22px;border:none;border-radius:var(--radius);cursor:pointer;}
+  .btn-outline{background:none;border:1px solid var(--navy);color:var(--navy);font-weight:600;font-size:13.5px;padding:12px 22px;border-radius:var(--radius);cursor:pointer;}
+  .feedback{margin-top:16px;font-size:13.5px;padding:12px 14px;border-radius:var(--radius);display:none;}
+  .feedback.show{display:block;}
+  .feedback.ok{background:rgba(63,107,93,0.1);color:var(--sage);}
+  .feedback.retry{background:rgba(184,134,46,0.12);color:var(--brass);}
+  .side-note{background:var(--navy-deep);color:rgba(246,241,230,0.8);padding:22px;font-size:13px;}
+  .side-note .code{color:var(--brass-bright);font-size:11.5px;}
+  .side-note h4{color:var(--parchment);font-family:'Fraunces',serif;font-size:15px;margin-top:8px;}
+  .side-note ul{padding-left:18px;margin-top:10px;}
+  .side-note li{margin-bottom:6px;}
+
+  .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media (max-width:760px){.report-grid{grid-template-columns:1fr;}}
+  .chart-row{display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;padding:10px 0;}
+  .chart-row .lbl{font-size:13px;}
+  .chart-track{height:10px;background:var(--parchment-dim);border-radius:5px;overflow:hidden;}
+  .chart-fill{height:100%;border-radius:5px;}
+  .chart-row .val{font-size:12px;text-align:right;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><span>C</span></div>
+      <div>
+        <div class="brand-name">Cendekia</div>
+        <div class="brand-tier mono">Lower Secondary</div>
+      </div>
+    </div>
+    <nav class="nav-group">
+      <button class="nav-item active" data-view="dashboard"><span class="dot"></span> Dasbor</button>
+      <button class="nav-item" data-view="courses"><span class="dot"></span> Jenjang Saya</button>
+      <button class="nav-item" data-view="activity"><span class="dot"></span> Aktivitas Belajar</button>
+      <button class="nav-item" data-view="report"><span class="dot"></span> Laporan Capaian</button>
+    </nav>
+    <div class="sidebar-foot">STAGE 8 · Cendekia Lower Secondary<br>Semester Ganjil 2026</div>
+  </aside>
+
+  <main>
+
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="topline">
+        <div>
+          <span class="code-tag mono">Stage 8 · Cendekia Lower Secondary</span>
+          <h1>Selamat datang kembali, Bagas</h1>
+        </div>
+        <div class="avatar-pill">
+          <div class="av">B</div>
+          <div class="meta"><b>Bagas R.</b>Usia 13 tahun</div>
+        </div>
+      </div>
+
+      <div class="continue-card">
+        <div>
+          <div class="code mono">Unit 08.4</div>
+          <h2>Merancang Algoritma Pencarian Nilai Tertinggi</h2>
+          <p>Lanjutkan menyusun langkah pseudocode yang tertunda kemarin — satu bagian logika lagi sebelum unit ini selesai.</p>
+        </div>
+        <button class="btn-brass" onclick="showView('activity')">Lanjutkan Belajar</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head"><h3>Kemajuan Mata Pelajaran</h3><span class="num mono">Semester ini</span></div>
+          <div class="subj-row">
+            <div class="code mono">0984 CS</div>
+            <div><div class="name">Computational Thinking & Computer Science</div><div class="bar-track"><div class="bar-fill" style="width:68%;"></div></div></div>
+            <div class="pct">68%</div>
+          </div>
+          <div class="subj-row">
+            <div class="code mono">0862 MATH</div>
+            <div><div class="name">Matematika</div><div class="bar-track"><div class="bar-fill" style="width:59%;"></div></div></div>
+            <div class="pct">59%</div>
+          </div>
+          <div class="subj-row">
+            <div class="code mono">1160 ENG</div>
+            <div><div class="name">Bahasa Inggris</div><div class="bar-track"><div class="bar-fill" style="width:47%;background:var(--brass);"></div></div></div>
+            <div class="pct">47%</div>
+          </div>
+          <div class="subj-row">
+            <div class="code mono">0805 SCI</div>
+            <div><div class="name">Sains Terpadu</div><div class="bar-track"><div class="bar-fill" style="width:61%;"></div></div></div>
+            <div class="pct">61%</div>
+          </div>
+          <div class="subj-row">
+            <div class="code mono">0457 GP</div>
+            <div><div class="name">Perspektif Global</div><div class="bar-track"><div class="bar-fill" style="width:55%;"></div></div></div>
+            <div class="pct">55%</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Sikap Pembelajar</h3><span class="num mono">6/6</span></div>
+          <div class="attr-list">
+            <div class="attr-item"><div class="attr-badge">01</div><span>Percaya Diri</span><span class="level">Baik</span></div>
+            <div class="attr-item"><div class="attr-badge">02</div><span>Bertanggung Jawab</span><span class="level">Menonjol</span></div>
+            <div class="attr-item"><div class="attr-badge">03</div><span>Reflektif</span><span class="level">Baik</span></div>
+            <div class="attr-item"><div class="attr-badge">04</div><span>Inovatif</span><span class="level">Menonjol</span></div>
+            <div class="attr-item"><div class="attr-badge">05</div><span>Terlibat Aktif</span><span class="level">Berkembang</span></div>
+            <div class="attr-item"><div class="attr-badge">06</div><span>Saling Menghargai</span><span class="level">Baik</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="view" id="view-courses">
+      <div class="topline">
+        <div>
+          <span class="code-tag mono">Jenjang Saya</span>
+          <h1>Cendekia Lower Secondary</h1>
+        </div>
+      </div>
+      <div class="stage-tabs">
+        <button class="stage-tab">Stage 7 — Selesai</button>
+        <button class="stage-tab active">Stage 8 — Sedang Berjalan</button>
+        <button class="stage-tab">Stage 9 — Terkunci</button>
+      </div>
+      <div class="unit-grid">
+        <div class="unit-card"><div class="code mono">Unit 08.1</div><h4>Dekomposisi Sistem Antrean Kantin</h4><span class="st done">Selesai</span></div>
+        <div class="unit-card"><div class="code mono">Unit 08.2</div><h4>Diagram Alir Keputusan Diskon Toko</h4><span class="st done">Selesai</span></div>
+        <div class="unit-card"><div class="code mono">Unit 08.3</div><h4>Pengenalan Pola pada Data Cuaca</h4><span class="st done">Selesai</span></div>
+        <div class="unit-card" onclick="showView('activity')"><div class="code mono">Unit 08.4</div><h4>Merancang Algoritma Pencarian Nilai Tertinggi</h4><span class="st progress">Sedang Dikerjakan</span></div>
+        <div class="unit-card"><div class="code mono">Unit 08.5</div><h4>Abstraksi: Model Sistem Peminjaman Buku</h4><span class="st locked">Terkunci</span></div>
+        <div class="unit-card"><div class="code mono">Unit 08.6</div><h4>Proyek: Rancang Alur Aplikasi Sederhana</h4><span class="st locked">Terkunci</span></div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY / PUZZLE -->
+    <section class="view" id="view-activity">
+      <div class="topline">
+        <div>
+          <span class="code-tag mono">Unit 08.4 · Computational Thinking & Computer Science</span>
+          <h1>Merancang Algoritma Pencarian Nilai Tertinggi</h1>
+        </div>
+      </div>
+      <div class="activity-wrap">
+        <div>
+          <div class="puzzle-prompt">
+            <div class="code mono">Tantangan</div>
+            <h3>Susun pseudocode berikut menjadi urutan yang benar</h3>
+            <p>Tujuannya: mencari nilai tertinggi dari sebuah daftar angka. Seret baris pseudocode ke posisi yang tepat agar logikanya berjalan dari awal sampai menghasilkan jawaban.</p>
+          </div>
+          <div class="puzzle-blocks" id="puzzle">
+            <div class="block" draggable="true" data-order="3">FOR setiap angka berikutnya dalam daftar</div>
+            <div class="block" draggable="true" data-order="1">SET tertinggi = angka pertama dalam daftar</div>
+            <div class="block" draggable="true" data-order="5">END FOR</div>
+            <div class="block" draggable="true" data-order="4">IF angka &gt; tertinggi THEN tertinggi = angka</div>
+            <div class="block" draggable="true" data-order="6">OUTPUT tertinggi</div>
+            <div class="block" draggable="true" data-order="2">SET daftar = [12, 47, 9, 68, 33]</div>
+          </div>
+          <div class="puzzle-actions">
+            <button class="btn-navy" onclick="checkPuzzle()">Periksa Logika</button>
+            <button class="btn-outline" onclick="showView('courses')">Kembali ke Unit</button>
+          </div>
+          <div class="feedback" id="feedback"></div>
+        </div>
+        <div class="side-note">
+          <div class="code mono">Kenapa ini penting</div>
+          <h4>Dari pseudocode ke kode sungguhan</h4>
+          <ul>
+            <li>Struktur FOR dan IF ini adalah pola dasar yang dipakai di hampir semua bahasa pemrograman.</li>
+            <li>Kesalahan urutan logika di sini sama seperti bug di kode asli — hasilnya bisa salah walau sintaksnya benar.</li>
+            <li>Unit berikutnya memakai pola pikir yang sama untuk merancang model sistem peminjaman buku.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section class="view" id="view-report">
+      <div class="topline">
+        <div>
+          <span class="code-tag mono">Laporan Capaian</span>
+          <h1>Ringkasan Semester Ganjil</h1>
+        </div>
+      </div>
+      <div class="report-grid">
+        <div class="panel">
+          <div class="panel-head"><h3>Capaian Mata Pelajaran</h3></div>
+          <div class="chart-row"><div class="lbl">Computational Thinking & CS</div><div class="chart-track"><div class="chart-fill" style="width:68%;background:var(--sage);"></div></div><div class="val">68%</div></div>
+          <div class="chart-row"><div class="lbl">Matematika</div><div class="chart-track"><div class="chart-fill" style="width:59%;background:var(--sage);"></div></div><div class="val">59%</div></div>
+          <div class="chart-row"><div class="lbl">Bahasa Inggris</div><div class="chart-track"><div class="chart-fill" style="width:47%;background:var(--brass);"></div></div><div class="val">47%</div></div>
+          <div class="chart-row"><div class="lbl">Sains Terpadu</div><div class="chart-track"><div class="chart-fill" style="width:61%;background:var(--sage);"></div></div><div class="val">61%</div></div>
+          <div class="chart-row"><div class="lbl">Perspektif Global</div><div class="chart-track"><div class="chart-fill" style="width:55%;background:var(--sage);"></div></div><div class="val">55%</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Capaian Sikap Pembelajar</h3></div>
+          <div class="chart-row"><div class="lbl">Bertanggung Jawab</div><div class="chart-track"><div class="chart-fill" style="width:89%;background:var(--navy);"></div></div><div class="val">Menonjol</div></div>
+          <div class="chart-row"><div class="lbl">Inovatif</div><div class="chart-track"><div class="chart-fill" style="width:84%;background:var(--navy);"></div></div><div class="val">Menonjol</div></div>
+          <div class="chart-row"><div class="lbl">Percaya Diri</div><div class="chart-track"><div class="chart-fill" style="width:66%;background:var(--brass);"></div></div><div class="val">Baik</div></div>
+          <div class="chart-row"><div class="lbl">Terlibat Aktif</div><div class="chart-track"><div class="chart-fill" style="width:48%;background:var(--brass);"></div></div><div class="val">Berkembang</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  function showView(name){
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+name).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    const navBtn = document.querySelector(`.nav-item[data-view="${name}"]`);
+    if(navBtn) navBtn.classList.add('active');
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.nav-item').forEach(btn=>{
+    btn.addEventListener('click', ()=>showView(btn.dataset.view));
+  });
+
+  const puzzle = document.getElementById('puzzle');
+  let dragEl = null;
+  puzzle.querySelectorAll('.block').forEach(block=>{
+    block.addEventListener('dragstart', ()=>{ dragEl = block; block.classList.add('dragging'); });
+    block.addEventListener('dragend', ()=>{ block.classList.remove('dragging'); block.classList.remove('correct','wrong'); document.getElementById('feedback').classList.remove('show'); });
+  });
+  puzzle.addEventListener('dragover', (e)=>{
+    e.preventDefault();
+    const after = [...puzzle.querySelectorAll('.block:not(.dragging)')].find(el=>{
+      const box = el.getBoundingClientRect();
+      return e.clientY < box.top + box.height/2;
+    });
+    if(after) puzzle.insertBefore(dragEl, after);
+    else puzzle.appendChild(dragEl);
+  });
+
+  function checkPuzzle(){
+    const blocks = [...puzzle.querySelectorAll('.block')];
+    let allCorrect = true;
+    blocks.forEach((b,i)=>{
+      const good = Number(b.dataset.order) === i+1;
+      b.classList.toggle('correct', good);
+      b.classList.toggle('wrong', !good);
+      if(!good) allCorrect = false;
+    });
+    const fb = document.getElementById('feedback');
+    fb.classList.add('show');
+    if(allCorrect){
+      fb.className = 'feedback show ok';
+      fb.textContent = 'Tepat! Logika pencarian nilai tertinggi sudah berjalan benar. Lanjut ke Unit 08.5.';
+    }else{
+      fb.className = 'feedback show retry';
+      fb.textContent = 'Belum semua tepat — baris bertanda oranye perlu ditukar posisinya. Coba lagi.';
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cendekia — Belajar dengan Kerangka Cambridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #1B2E4A;
+    --navy-deep: #0F1D30;
+    --parchment: #F6F1E6;
+    --parchment-dim: #EDE6D6;
+    --brass: #B8862E;
+    --brass-bright: #D6A64B;
+    --sage: #3F6B5D;
+    --ink: #23272B;
+    --ink-soft: rgba(35,39,43,0.68);
+    --line: rgba(27,46,74,0.16);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--navy-deep);
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,241,230,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:72px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:34px;height:34px;border:1.5px solid var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:700;font-size:16px;color:var(--navy);
+    transform:rotate(45deg);
+  }
+  .brand-mark span{transform:rotate(-45deg);}
+  .brand-name{font-family:'Fraunces',serif;font-weight:600;font-size:19px;color:var(--navy-deep);}
+  .nav-links{display:flex;gap:36px;font-size:14px;font-weight:500;}
+  .nav-links a{color:var(--navy);opacity:0.75;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    font-size:13px;font-weight:600;background:var(--navy);color:var(--parchment);
+    padding:10px 20px;border-radius:var(--radius);letter-spacing:0.02em;
+    transition:background .2s;
+  }
+  .nav-cta:hover{background:var(--navy-deep);}
+  @media (max-width:860px){.nav-links{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 80px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;align-items:center;
+  }
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:48px;}}
+  .code-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;color:var(--sage);margin-bottom:22px;
+  }
+  .code-tag::before{content:'';width:28px;height:1px;background:var(--sage);}
+  .hero h1{
+    font-size:clamp(38px,5vw,58px);
+    line-height:1.06;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{font-style:italic;color:var(--sage);}
+  .hero p.lede{
+    margin-top:24px;font-size:17px;color:var(--ink-soft);max-width:46ch;
+  }
+  .hero-actions{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--brass);color:var(--navy-deep);font-weight:600;font-size:14px;
+    padding:14px 26px;border-radius:var(--radius);border:1px solid var(--brass);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(184,134,46,0.35);}
+  .btn-ghost{
+    padding:14px 26px;font-size:14px;font-weight:600;color:var(--navy);
+    border:1px solid var(--navy);border-radius:var(--radius);
+    transition:background .2s;
+  }
+  .btn-ghost:hover{background:rgba(27,46,74,0.06);}
+
+  /* seal / attributes cluster in hero */
+  .seal-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
+  .seal{
+    width:100%;max-width:340px;aspect-ratio:1;position:relative;
+  }
+  .attr-hex{
+    position:absolute;width:118px;height:102px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    background:var(--navy);color:var(--parchment);
+    transition:transform .4s ease;
+  }
+  .attr-hex .label{font-family:'Fraunces',serif;font-size:13.5px;font-weight:600;line-height:1.15;padding:0 10px;}
+  .attr-hex .idx{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--brass-bright);margin-bottom:4px;letter-spacing:0.08em;}
+  .attr-hex:hover{transform:scale(1.06);}
+  .attr-1{top:0;left:50%;transform:translateX(-50%);background:var(--navy-deep);}
+  .attr-2{top:26%;right:0;background:var(--sage);}
+  .attr-3{bottom:26%;right:0;background:var(--navy);}
+  .attr-4{bottom:0;left:50%;transform:translateX(-50%);background:var(--brass);color:var(--navy-deep);}
+  .attr-4 .idx{color:var(--navy-deep);opacity:0.7;}
+  .attr-5{bottom:26%;left:0;background:var(--navy);}
+  .attr-6{top:26%;left:0;background:var(--sage);}
+  .seal-center{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:96px;height:96px;border-radius:50%;
+    border:1.5px solid var(--navy);background:var(--parchment);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:'Fraunces',serif;font-size:11px;color:var(--navy);letter-spacing:0.03em;
+    line-height:1.3;padding:8px;
+  }
+
+  /* ---------- SECTION LABEL ---------- */
+  .section-label{
+    display:flex;align-items:center;gap:14px;margin-bottom:44px;
+  }
+  .section-label .num{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--brass);
+  }
+  .section-label .rule{flex:1;height:1px;background:var(--line);}
+  .section-label h2{font-size:28px;}
+  section{padding:88px 0;border-bottom:1px solid var(--line);}
+
+  /* ---------- STAGES ---------- */
+  .stage-list{display:flex;flex-direction:column;}
+  .stage-row{
+    display:grid;grid-template-columns:120px 1fr 1fr;gap:28px;
+    padding:30px 0;border-top:1px solid var(--line);align-items:start;
+  }
+  .stage-row:last-child{border-bottom:1px solid var(--line);}
+  @media (max-width:760px){.stage-row{grid-template-columns:1fr;gap:10px;}}
+  .stage-code{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--sage);padding-top:4px;}
+  .stage-title{font-family:'Fraunces',serif;font-size:22px;color:var(--navy-deep);}
+  .stage-age{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+  .stage-desc{font-size:15px;color:var(--ink-soft);}
+  .stage-desc strong{color:var(--ink);font-weight:600;}
+
+  /* ---------- SUBJECTS ---------- */
+  .subject-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  @media (max-width:760px){.subject-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.subject-grid{grid-template-columns:1fr;}}
+  .subject-card{
+    background:var(--parchment);padding:32px 26px;min-height:170px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    transition:background .25s;
+  }
+  .subject-card:hover{background:var(--parchment-dim);}
+  .subject-card .code{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass);}
+  .subject-card h3{font-size:19px;margin-top:14px;}
+  .subject-card p{font-size:13.5px;color:var(--ink-soft);margin-top:8px;}
+
+  /* ---------- JOURNEY / HOW IT WORKS ---------- */
+  .journey{position:relative;padding-left:0;}
+  .journey-track{position:relative;border-left:1px solid var(--line);margin-left:8px;}
+  .journey-step{position:relative;padding:0 0 52px 40px;}
+  .journey-step:last-child{padding-bottom:0;}
+  .journey-step::before{
+    content:'';position:absolute;left:-5.5px;top:2px;width:10px;height:10px;
+    border-radius:50%;background:var(--brass);border:2px solid var(--parchment);
+    box-shadow:0 0 0 1px var(--brass);
+  }
+  .journey-step .step-code{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--sage);}
+  .journey-step h3{font-size:20px;margin-top:8px;}
+  .journey-step p{font-size:14.5px;color:var(--ink-soft);margin-top:8px;max-width:56ch;}
+
+  /* ---------- REPORT / ASSESSMENT STRIP ---------- */
+  .report{
+    background:var(--navy-deep);color:var(--parchment);border-bottom:none;
+  }
+  .report .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  @media (max-width:860px){.report .wrap{grid-template-columns:1fr;gap:36px;}}
+  .report h2{color:var(--parchment);font-size:30px;}
+  .report p{color:rgba(246,241,230,0.72);margin-top:16px;font-size:15px;max-width:48ch;}
+  .report-card{
+    border:1px solid rgba(246,241,230,0.25);padding:28px;background:rgba(246,241,230,0.04);
+  }
+  .report-card .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(246,241,230,0.18);font-size:13.5px;}
+  .report-card .row:last-child{border-bottom:none;}
+  .report-card .row .grade{font-family:'IBM Plex Mono',monospace;color:var(--brass-bright);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:56px 0 40px;}
+  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-bottom:32px;border-bottom:1px solid var(--line);}
+  .footer-bottom{display:flex;justify-content:space-between;padding-top:24px;font-size:12.5px;color:var(--ink-soft);flex-wrap:wrap;gap:12px;}
+  .footer-links{display:flex;gap:28px;font-size:13.5px;flex-wrap:wrap;}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .attr-hex{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <div class="brand-mark"><span>C</span></div>
+      <div class="brand-name">Cendekia</div>
+    </div>
+    <div class="nav-links">
+      <a href="#jenjang">Jenjang</a>
+      <a href="#mata-pelajaran">Mata Pelajaran</a>
+      <a href="#alur">Cara Belajar</a>
+      <a href="#laporan">Laporan Capaian</a>
+    </div>
+    <a href="#mulai" class="nav-cta">Mulai Belajar</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="code-tag mono">Kerangka Kurikulum Cambridge · Versi Lokal</div>
+      <h1>Belajar <em>terstruktur</em>,<br>bukan sekadar tuntas.</h1>
+      <p class="lede">Cendekia menyusun ulang semangat Cambridge Pathway — jenjang yang jelas, penilaian berbasis kompetensi, dan enam sikap pembelajar — ke dalam ruang belajar daring untuk anak-anak Indonesia usia 5–14 tahun.</p>
+      <div class="hero-actions">
+        <a href="#jenjang" class="btn-primary">Lihat Jenjang Belajar</a>
+        <a href="#alur" class="btn-ghost">Bagaimana Cara Kerjanya</a>
+      </div>
+    </div>
+    <div class="seal-wrap">
+      <div class="seal">
+        <div class="attr-hex attr-1"><div class="idx">01</div><div class="label">Percaya Diri</div></div>
+        <div class="attr-hex attr-2"><div class="idx">02</div><div class="label">Bertanggung Jawab</div></div>
+        <div class="attr-hex attr-3"><div class="idx">03</div><div class="label">Reflektif</div></div>
+        <div class="attr-hex attr-4"><div class="idx">04</div><div class="label">Inovatif</div></div>
+        <div class="attr-hex attr-5"><div class="idx">05</div><div class="label">Terlibat Aktif</div></div>
+        <div class="attr-hex attr-6"><div class="idx">06</div><div class="label">Saling Menghargai</div></div>
+        <div class="seal-center">SIKAP<br>PEMBELAJAR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jenjang">
+  <div class="wrap">
+    <div class="section-label">
+      <span class="num mono">01 / Jenjang</span>
+      <span class="rule"></span>
+      <h2>Tiga tahap, satu arah yang sama</h2>
+    </div>
+    <div class="stage-list">
+      <div class="stage-row reveal">
+        <div class="stage-code">STAGE 1–6</div>
+        <div>
+          <div class="stage-title">Cendekia Primary</div>
+          <div class="stage-age">Usia 5–11 tahun</div>
+        </div>
+        <div class="stage-desc">Fondasi literasi, numerasi, dan <strong>computational thinking</strong> lewat proyek bermain-sambil-membangun — mengurai masalah sehari-hari menjadi langkah-langkah kecil yang bisa dicoba.</div>
+      </div>
+      <div class="stage-row reveal">
+        <div class="stage-code">STAGE 7–9</div>
+        <div>
+          <div class="stage-title">Cendekia Lower Secondary</div>
+          <div class="stage-age">Usia 11–14 tahun</div>
+        </div>
+        <div class="stage-desc">Transisi ke <strong>pemecahan masalah</strong> lintas mata pelajaran — anak mulai merancang solusi, menguji, dan memperbaikinya sendiri, didampingi rubrik capaian yang jelas.</div>
+      </div>
+      <div class="stage-row reveal">
+        <div class="stage-code">STAGE 10–11</div>
+        <div>
+          <div class="stage-title">Cendekia Upper Secondary</div>
+          <div class="stage-age">Usia 14–16 tahun</div>
+        </div>
+        <div class="stage-desc">Pendalaman menuju standar setara <strong>IGCSE</strong>, dengan portofolio proyek yang bisa dibawa ke jenjang berikutnya atau ke sekolah mitra.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mata-pelajaran">
+  <div class="wrap">
+    <div class="section-label">
+      <span class="num mono">02 / Silabus</span>
+      <span class="rule"></span>
+      <h2>Mata pelajaran inti</h2>
+    </div>
+    <div class="subject-grid">
+      <div class="subject-card reveal">
+        <div class="code mono">0500 · ENG</div>
+        <h3>Bahasa & Literasi</h3>
+        <p>Membaca kritis, menulis terstruktur, dan berbicara di depan umum.</p>
+      </div>
+      <div class="subject-card reveal">
+        <div class="code mono">0980 · MATH</div>
+        <h3>Matematika</h3>
+        <p>Pola, logika, dan penalaran kuantitatif lewat masalah kontekstual.</p>
+      </div>
+      <div class="subject-card reveal">
+        <div class="code mono">0653 · SCI</div>
+        <h3>Sains Terpadu</h3>
+        <p>Eksperimen sederhana yang melatih hipotesis dan observasi.</p>
+      </div>
+      <div class="subject-card reveal">
+        <div class="code mono">0417 · CT</div>
+        <h3>Computational Thinking</h3>
+        <p>Dekomposisi, pengenalan pola, abstraksi, dan algoritma — dibangun lewat proyek ala Scratch.</p>
+      </div>
+      <div class="subject-card reveal">
+        <div class="code mono">0457 · GP</div>
+        <h3>Perspektif Global</h3>
+        <p>Isu dunia nyata dibahas dari berbagai sudut pandang, melatih empati dan argumentasi.</p>
+      </div>
+      <div class="subject-card reveal">
+        <div class="code mono">0478 · ICT</div>
+        <h3>Literasi Digital</h3>
+        <p>Menggunakan teknologi secara aman, kreatif, dan bertanggung jawab.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="alur">
+  <div class="wrap">
+    <div class="section-label">
+      <span class="num mono">03 / Alur</span>
+      <span class="rule"></span>
+      <h2>Bagaimana satu unit belajar berjalan</h2>
+    </div>
+    <div class="journey">
+      <div class="journey-track">
+        <div class="journey-step reveal">
+          <div class="step-code mono">Langkah A</div>
+          <h3>Tantangan dibuka dengan masalah nyata</h3>
+          <p>Setiap unit dimulai dari situasi konkret — bukan rumus lebih dulu — supaya anak tahu untuk apa mereka belajar sesuatu.</p>
+        </div>
+        <div class="journey-step reveal">
+          <div class="step-code mono">Langkah B</div>
+          <h3>Anak mengurai, mencoba, memperbaiki</h3>
+          <p>Ruang kerja interaktif membiarkan anak menyusun langkah, menjalankannya, melihat hasilnya, lalu mengulang tanpa takut salah.</p>
+        </div>
+        <div class="journey-step reveal">
+          <div class="step-code mono">Langkah C</div>
+          <h3>Refleksi dipandu, bukan sekadar nilai</h3>
+          <p>Setiap unit ditutup dengan pertanyaan reflektif singkat: apa yang berhasil, apa yang masih sulit, dan langkah berikutnya.</p>
+        </div>
+        <div class="journey-step reveal">
+          <div class="step-code mono">Langkah D</div>
+          <h3>Capaian tercatat di laporan orang tua</h3>
+          <p>Orang tua menerima ringkasan capaian per sikap pembelajar, bukan hanya angka ujian.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="report" id="laporan">
+  <div class="wrap">
+    <div>
+      <div class="code-tag mono" style="color:var(--brass-bright);">04 / Penilaian</div>
+      <h2>Laporan yang bisa dibaca, bukan hanya dilihat</h2>
+      <p>Setiap laporan capaian menampilkan kemajuan di tiap mata pelajaran sekaligus enam sikap pembelajar — supaya orang tua tahu persis di mana anak berkembang, dan di mana perlu didampingi lebih.</p>
+    </div>
+    <div class="report-card">
+      <div class="row"><span>Computational Thinking</span><span class="grade">Berkembang Baik</span></div>
+      <div class="row"><span>Matematika</span><span class="grade">Sesuai Tahap</span></div>
+      <div class="row"><span>Bahasa & Literasi</span><span class="grade">Perlu Latihan</span></div>
+      <div class="row"><span>Sikap: Reflektif</span><span class="grade">Menonjol</span></div>
+      <div class="row"><span>Sikap: Bertanggung Jawab</span><span class="grade">Berkembang Baik</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="brand" style="margin-bottom:14px;">
+          <div class="brand-mark" style="width:28px;height:28px;"><span style="font-size:13px;">C</span></div>
+          <div class="brand-name" style="font-size:17px;">Cendekia</div>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-soft);max-width:32ch;">Ruang belajar berjenjang untuk anak usia 5–14 tahun, disusun dengan semangat kerangka Cambridge.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#jenjang">Jenjang</a>
+        <a href="#mata-pelajaran">Mata Pelajaran</a>
+        <a href="#alur">Cara Belajar</a>
+        <a href="#laporan">Laporan Capaian</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cendekia. Bukan afiliasi resmi Cambridge Assessment International Education.</span>
+      <span>Dibuat untuk lingkungan belajar lokal</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.15});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
