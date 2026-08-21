@@ -1,7 +1,8 @@
-title: Cendikia
+title: Cendekia
 description: Belajar Terstruktur dengan Kerangka Cambridge
-url: https://geagastya.github.io # Ganti dengan URL GitHub Anda
-baseurl: /geagastya-cendikia              # Kosongkan ("") jika ini repositori username.github.io
+url: "https://geagastya.github.io"
+baseurl: "/cendikia" # Sesuaikan dengan nama repositori Anda
+theme: jekyll-theme-minimal # Atau tema yang Anda gunakan
 
 # Tema yang dipilih sebelumnya
 theme: jekyll-theme-minimal
